@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #111827;
+    --muted: #64748B;
+    --border: #E2E8F0;
+  }
+
+  .dark {
+    --bg: #0B1120;
+    --card: #101827;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: #1E293B;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    @apply antialiased selection:bg-cricket-600 selection:text-white;
+  }
+}
+
+.live-pulse {
+  animation: livePulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+.card-surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  @apply rounded-xl shadow-sm;
+}
